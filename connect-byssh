@@ -1,0 +1,28 @@
+#sample python file to connect to a server by ssh
+import paramiko
+
+# Server credentials
+hostname = "your.server.com"     # or IP address
+port = 22                        # default SSH port
+username = "your_username"
+password = "your_password"      # or use a key instead (see below)
+
+try:
+    # Create SSH client
+    client = paramiko.SSHClient()
+    
+    # Automatically add the server's host key (not recommended for production)
+    client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+    
+    # Connect to the server
+    client.connect(hostname, port=port, username=username, password=password)
+
+    # Run a command
+    stdin, stdout, stderr = client.exec_command("ls -l")
+    print("Output:\n", stdout.read().decode())
+    
+    # Close the connection
+    client.close()
+
+except Exception as e:
+    print(f"SSH connection failed: {e}")
